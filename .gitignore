@@ -1,0 +1,109 @@
+# escadrille-ops .gitignore
+# started this 2021, still adding to it. merci beaucoup Rémi for the chem module disaster
+
+# environment & secrets — DO NOT COMMIT ces fichiers bordel
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+
+# seriously Fatima if you commit your .env again I will lose it
+*.secret
+config/local.yml
+config/secrets.yml
+secrets/
+
+# binaries
+/bin/
+/dist/
+*.exe
+*.out
+escadrille-server
+escadrille-worker
+escadrille-scheduler
+
+# go build artifacts
+*.o
+*.a
+*.so
+vendor/
+
+# the chem ordering module temp garbage — see issue #441
+# Laurent said he'd fix this "next sprint" back in February. it's May.
+chem_orders/tmp/
+chem_orders/*.cache
+chem_orders/pending_dump_*
+chem_orders/lock.*
+*.chm.lock
+*.formulaire_tmp
+dump_chemical_*.json
+/tmp/escadrille_*
+
+# logs — some of these are from the old dell era, keeping for backward compat
+*.log
+logs/
+/var/log/escadrille/
+flight_logs/archive/
+nohup.out
+
+# python junk (legacy scheduler was python, CR-2291 to migrate — still open)
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+
+# node (the frontend, ugh)
+node_modules/
+.next/
+.nuxt/
+dist/
+.cache/
+*.tsbuildinfo
+
+# editors — pas touche
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# pourquoi est-ce que .DS_Store revient toujours malgré ça
+
+# db local dev
+*.db
+*.sqlite
+*.sqlite3
+dev.db
+local_postgres_data/
+
+# coverage / test artifacts
+coverage/
+*.cover
+.coverage
+htmlcov/
+test_results/
+
+# certificates (local dev self-signed, obviously)
+*.pem
+*.key
+*.crt
+!certs/README.md
+
+# deployment leftovers
+*.tfstate
+*.tfstate.backup
+.terraform/
+k8s/secrets/
+helm/values.local.yaml
+
+# misc cursed files that keep appearing and I don't know why
+# TODO: ask Dmitri what generates escadrille_scratch_*
+escadrille_scratch_*
+*.bak
+*.orig
+*.rej
+report_draft_*.pdf
